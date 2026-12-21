@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+/*
+  La página de muestra construye los nombres de color sobre la marcha
+  (por ejemplo `bg-${color}-${tono}`), así que Tailwind no los encuentra
+  leyendo el código. Con esta línea le pedimos que genere igualmente
+  el fondo de todos los colores de su paleta, del 50 al 950.
+*/
+@source inline("bg-{red,orange,amber,yellow,lime,green,emerald,teal,cyan,sky,blue,indigo,violet,purple,fuchsia,pink,rose,slate,gray,zinc,neutral,stone,mauve,olive,mist,taupe}-{50,{100..900..100},950}");
