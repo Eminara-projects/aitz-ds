@@ -20,9 +20,9 @@ type CardProps = Omit<ComponentProps<'div'>, 'title'> & {
 }
 
 const variants: Record<CardVariant, string> = {
-  outlined: 'border border-stone-200 bg-white',
-  elevated: 'bg-white shadow-md ring-1 ring-black/5',
-  filled: 'bg-stone-100',
+  outlined: 'border border-granite-200 bg-snow',
+  elevated: 'bg-snow shadow-md ring-1 ring-black/5',
+  filled: 'bg-granite-100',
 }
 
 const paddings: Record<CardPadding, string> = {
@@ -44,25 +44,25 @@ export function Card({
 }: CardProps) {
   return (
     <div
-      className={`flex flex-col rounded-xl text-stone-800 ${variants[variant]} ${paddings[padding]} ${className}`}
+      className={`flex flex-col rounded-xl text-granite-800 ${variants[variant]} ${paddings[padding]} ${className}`}
       {...props}
     >
       {(title || description) && (
         <div>
           {title && (
-            <h3 className="flex items-start gap-2 text-lg font-semibold text-stone-900">
+            <h3 className="flex items-start gap-2 text-lg font-semibold text-granite-900">
               {IconComponent && (
                 <IconComponent
                   size={22}
                   stroke={1.75}
-                  className="mt-0.5 shrink-0 text-emerald-800"
+                  className="mt-0.5 shrink-0 text-forest-700"
                   aria-hidden="true"
                 />
               )}
               {title}
             </h3>
           )}
-          {description && <p className="mt-1 text-sm text-stone-600">{description}</p>}
+          {description && <p className="mt-1 text-sm text-granite-600">{description}</p>}
         </div>
       )}
       {children && <div>{children}</div>}

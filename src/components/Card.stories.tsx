@@ -22,7 +22,7 @@ export const Basica = meta.story({ name: 'Básica' })
 export const Variantes = meta.story({
   render: () => (
     // El fondo gris deja ver la diferencia entre borde, sombra y color
-    <div className="grid gap-6 bg-stone-50 p-6 sm:grid-cols-3">
+    <div className="grid gap-6 bg-granite-50 p-6 sm:grid-cols-3">
       <Card variant="outlined" title="outlined" description="Separada con un borde">
         Monte Perdido
       </Card>
@@ -54,7 +54,8 @@ export const Partes = meta.story({
       <Card title="Con icono y descripción" description="Pendiente · Senderismo" icon={IconMountain} />
       <Card
         title="Con todo"
-        description="12 cosas · 8,4 kg"
+        // Los datos van en JetBrains Mono
+        description={<span className="font-mono">12 cosas · 8,4 kg</span>}
         icon={IconBackpack}
         footer={
           <>
