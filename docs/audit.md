@@ -243,3 +243,42 @@ Los nombres de la paleta tampoco se adivinan: `forest` (verde principal), `grani
 | `lichen`, `warning` | 100, 300, 500, 800 |
 | `success`, `info` | 100, 300, 600, 800 |
 | `danger` | 100, 300, 600, 700, 800 |
+
+## 5. Prueba sin reglas
+
+Revisión de la pantalla del asistente, `src/screens/antes.tsx` (commit `5fbc04d`), hecha sin reglas escritas sobre cómo usar los componentes. Se mira con el mismo criterio que la sección 3.
+
+**En resumen**: ha salido mal poco. Hay una medida inventada, ningún componente copiado y ningún nombre de prop o variante equivocado. Lo demás son detalles: estilos repetidos a mano y una etiqueta con un color distinto del de tus ejemplos.
+
+### Valores escritos a mano
+
+| Archivo y línea | Valor | Qué pasa |
+| --- | --- | --- |
+| `src/screens/antes.tsx:153` | `max-w-[85%]` | Ancho máximo de los mensajes que escribes. Es la única medida inventada, fuera de la escala de Tailwind |
+| `src/screens/antes.tsx:134` | `outline-2` y `-outline-offset-2` | Borde de foco de 2 px, metido 2 px hacia dentro. Son clases normales de Tailwind, pero sin token |
+| `src/screens/antes.tsx:168` | `border-t` | Línea de 1 px encima del campo de escribir. También es una clase normal, sin token |
+
+No hay ningún hex ni ningún color de serie de Tailwind: todos los colores son de la paleta de la marca.
+
+### Componentes copiados en vez de usados
+
+Ninguno. Los botones, el campo, las tarjetas y las etiquetas son Button, Input, Card y Badge importados de `src/components/`.
+
+Sí hay estilos de los componentes vueltos a escribir en la pantalla:
+
+| Archivo y línea | Qué se repite | Dónde está el original |
+| --- | --- | --- |
+| `src/screens/antes.tsx:134` | El borde de foco verde (`outline-2` `outline-forest-600`), aquí hacia dentro en vez de hacia fuera | `src/components/Button.tsx:66` |
+| `src/screens/antes.tsx:38`, `42` y `46` | El texto gris pequeño (`text-sm text-granite-600`) de «Desnivel», «Distancia» y «Dificultad», escrito tres veces | `src/components/Card.tsx:65`, la descripción de Card |
+
+En los dos casos falta una pieza que usar: no hay ningún componente para los datos de una ruta ni un estilo de foco compartido.
+
+### Nombres distintos de los de los componentes
+
+Ninguno. Todas las props y variantes de la pantalla existen con ese nombre, y la comprobación de tipos pasa sin errores.
+
+Lo que no coincide es el uso de una variante:
+
+| Archivo y línea | En la pantalla | En tus ejemplos |
+| --- | --- | --- |
+| `src/screens/antes.tsx:31` | «Pendiente» con `variant="warning"` (ocre) | «Pendiente» con `variant="neutral"` (gris), y `warning` para «Revisar» (`src/components/Badge.stories.tsx:17`, `20`, `55` y `57`) |
