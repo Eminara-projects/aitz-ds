@@ -1,7 +1,8 @@
 import type { Icon } from '@tabler/icons-react'
 import type { ComponentProps, ReactNode } from 'react'
 
-type BadgeVariant = 'neutral' | 'success' | 'warning' | 'danger' | 'info'
+type BadgeVariant = 'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info'
+type BadgeAppearance = 'soft' | 'solid'
 type BadgeSize = 'sm' | 'md'
 
 type BadgeProps = ComponentProps<'span'> & {
@@ -9,17 +10,31 @@ type BadgeProps = ComponentProps<'span'> & {
   children: ReactNode
   /** Qué tipo de información da. El color acompaña al texto, no lo sustituye. */
   variant?: BadgeVariant
+  /** Suave, con borde, o con color vivo y sin borde. */
+  appearance?: BadgeAppearance
   size?: BadgeSize
   /** Icono de Tabler, sin crear: `icon={IconCheck}`. */
   icon?: Icon
 }
 
-const variants: Record<BadgeVariant, string> = {
-  neutral: 'bg-stone-100 text-stone-700 ring-stone-300',
-  success: 'bg-emerald-50 text-emerald-800 ring-emerald-200',
-  warning: 'bg-amber-50 text-amber-800 ring-amber-300',
-  danger: 'bg-red-50 text-red-800 ring-red-200',
-  info: 'bg-sky-50 text-sky-800 ring-sky-200',
+const variants: Record<BadgeAppearance, Record<BadgeVariant, string>> = {
+  soft: {
+    neutral: 'bg-granite-100 text-granite-700 ring-1 ring-inset ring-granite-300',
+    accent: 'bg-lichen-100 text-lichen-800 ring-1 ring-inset ring-lichen-300',
+    success: 'bg-success-100 text-success-800 ring-1 ring-inset ring-success-300',
+    warning: 'bg-warning-100 text-warning-800 ring-1 ring-inset ring-warning-300',
+    danger: 'bg-danger-100 text-danger-800 ring-1 ring-inset ring-danger-300',
+    info: 'bg-info-100 text-info-800 ring-1 ring-inset ring-info-300',
+  },
+  // El liquen y el ocre son claros: llevan el texto oscuro para que se lea bien
+  solid: {
+    neutral: 'bg-granite-600 text-snow',
+    accent: 'bg-lichen-500 text-granite-950',
+    success: 'bg-success-600 text-snow',
+    warning: 'bg-warning-500 text-granite-950',
+    danger: 'bg-danger-600 text-snow',
+    info: 'bg-info-600 text-snow',
+  },
 }
 
 const sizes: Record<BadgeSize, string> = {
@@ -32,6 +47,7 @@ const iconSizes: Record<BadgeSize, number> = { sm: 12, md: 16 }
 export function Badge({
   children,
   variant = 'neutral',
+  appearance = 'soft',
   size = 'sm',
   icon: IconComponent,
   className = '',
@@ -39,7 +55,7 @@ export function Badge({
 }: BadgeProps) {
   return (
     <span
-      className={`inline-flex items-center rounded-full font-medium whitespace-nowrap ring-1 ring-inset ${variants[variant]} ${sizes[size]} ${className}`}
+      className={`inline-flex items-center rounded-full font-medium whitespace-nowrap ${variants[appearance][variant]} ${sizes[size]} ${className}`}
       {...props}
     >
       {IconComponent && (

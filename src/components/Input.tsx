@@ -42,7 +42,7 @@ export function Input({
 
   return (
     <div className={`flex flex-col gap-1.5 ${className}`}>
-      <label htmlFor={inputId} className="text-sm font-medium text-stone-800">
+      <label htmlFor={inputId} className="text-sm text-granite-800">
         {label}
       </label>
 
@@ -51,7 +51,7 @@ export function Input({
           <IconComponent
             size={sizeStyles.icon}
             stroke={1.75}
-            className={`pointer-events-none absolute top-1/2 -translate-y-1/2 text-stone-500 ${sizeStyles.iconLeft}`}
+            className={`pointer-events-none absolute top-1/2 -translate-y-1/2 text-granite-500 ${sizeStyles.iconLeft}`}
             aria-hidden="true"
           />
         )}
@@ -59,8 +59,8 @@ export function Input({
           id={inputId}
           aria-invalid={error ? true : invalid}
           aria-describedby={[describedBy, hasMessage && messageId].filter(Boolean).join(' ') || undefined}
-          className={`w-full rounded-lg border bg-white text-stone-900 placeholder:text-stone-500 focus:outline-2 focus:-outline-offset-1 disabled:cursor-not-allowed disabled:bg-stone-100 disabled:text-stone-500 ${
-            error ? 'border-red-700 focus:outline-red-700' : 'border-stone-500 focus:outline-emerald-700'
+          className={`w-full rounded-lg border bg-snow text-granite-900 placeholder:text-granite-500 focus:outline-2 focus:-outline-offset-1 disabled:cursor-not-allowed disabled:bg-granite-100 disabled:text-granite-500 ${
+            error ? 'border-danger-600 focus:outline-danger-600' : 'border-granite-500 focus:outline-forest-600'
           } ${IconComponent ? sizeStyles.withIcon : sizeStyles.input}`}
           {...props}
         />
@@ -69,7 +69,7 @@ export function Input({
       {hasMessage && (
         <p
           id={messageId}
-          className={`flex items-start gap-1 text-sm ${error ? 'text-red-700' : 'text-stone-600'}`}
+          className={`flex items-start gap-1 text-sm ${error ? 'text-danger-600' : 'text-granite-600'}`}
         >
           {error && <IconAlertCircle size={16} className="mt-0.5 shrink-0" aria-hidden="true" />}
           {error || hint}
