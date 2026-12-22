@@ -12,18 +12,18 @@
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 
-  /* Verde bosque: el color principal. El 700 es el verde del favicon */
-  --color-forest-50: #f0f5f2;
-  --color-forest-100: #dfeae3;
-  --color-forest-200: #c0d5c8;
-  --color-forest-300: #96b8a3;
-  --color-forest-400: #68957a;
-  --color-forest-500: #49785d;
-  --color-forest-600: #3a6049;
-  --color-forest-700: #2f4a3a;
-  --color-forest-800: #263c2f;
-  --color-forest-900: #1d2f25;
-  --color-forest-950: #111c16;
+  /* Verde bosque: el color principal. El 700 es el del botón principal */
+  --color-forest-50: #eff7f1;
+  --color-forest-100: #dcefe1;
+  --color-forest-200: #c3e4cc;
+  --color-forest-300: #8cc79d;
+  --color-forest-400: #57a86f;
+  --color-forest-500: #358a50;
+  --color-forest-600: #2a7a43;
+  --color-forest-700: #236b39;
+  --color-forest-800: #1c562e;
+  --color-forest-900: #174625;
+  --color-forest-950: #0b2614;
 
   /* Granito: textos, bordes y fondos grises */
   --color-granite-50: #f4f6f6;
