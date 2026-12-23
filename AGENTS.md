@@ -22,3 +22,15 @@ Aquí viven los cimientos (color, tipografía, espaciado, iconos) y los componen
 - **Explicando los cambios sin jerga**: en cada PR y en cada respuesta, cuenta qué ha cambiado y por qué con palabras sencillas, como se lo contarías a alguien que no programa.
 - **Cada pantalla vive en `src/screens/`**: un archivo por pantalla, con su componente como `export default`. Aparece sola en el menú de `src/App.tsx`, y su dirección es el nombre del archivo (`src/screens/antes.tsx` se abre en `#/antes`).
 - **package.json y package-lock.json van juntos**: si cambias `package.json`, actualiza `package-lock.json` en la misma PR.
+
+## Decisiones
+
+Las decisiones del design system viven en `docs/adr/`. Un ADR es una nota breve que deja escrita una decisión importante y sus motivos.
+
+- **Se leen antes de proponer**: lee los ADR antes de proponer cualquier cambio que afecte al alcance o a los principios.
+- **No se contradicen sin un ADR nuevo**: si un cambio va en contra de una decisión, primero hay que escribir el ADR que la sustituye.
+- **Cada ADR nuevo se apunta aquí**: añade su fila a esta tabla en la misma PR.
+
+| ADR | Qué decide |
+| --- | --- |
+| [ADR-001 · Alcance y principios](docs/adr/001-alcance.md) | Qué entra en aitz-ds y qué se queda en Gailur, qué es un token y los cinco principios |
