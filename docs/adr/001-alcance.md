@@ -9,6 +9,8 @@ Un ADR es una nota breve que deja escrita una decisión importante y sus motivos
 
 Aceptado.
 
+Revisado el 23 de diciembre de 2026: se han reescrito los principios 2, 3 y 4 para que se puedan comprobar, y se ha añadido la tabla que dice cómo.
+
 ## Contexto
 
 **aitz-ds** es el design system de **Gailur**, una app personal para gestionar salidas y material de montaña. Está hecho con React, componentes propios, Tailwind para los estilos y Tabler Icons para los iconos.
@@ -49,17 +51,36 @@ Cada principio se comprueba con una pregunta de sí o no. Si la respuesta es no,
 1. **Todo valor visual sale de un token.**
    *Se comprueba así:* en los componentes y las pantallas no hay ningún hex, ninguna medida entre corchetes (`p-[13px]`), ningún color de serie de Tailwind (`black`, `red-500`…) ni ningún tamaño o grosor de icono escrito como número.
 
-2. **Si falta algo, primero se añade al sistema y después se usa.**
-   *Se comprueba así:* las pantallas usan los componentes de `src/components/`, sin copiarlos ni volver a escribir sus estilos. No hay excepciones, tampoco explicándolas en la PR.
+2. **Las pantallas se montan solo con piezas del sistema.**
+   *Se comprueba así:* en `src/screens/` no hay ningún `<button>`, `<input>`, `<select>` ni `<textarea>` escrito a mano: salen de `src/components/`. Las clases de una pantalla solo colocan (posición, ancho, márgenes, huecos) o dan estilo al texto; no ponen fondos, bordes, radios, sombras ni estilos de foco. Y ningún grupo de clases de texto se repite tres veces o más en la misma pantalla: si pasa, falta un componente. Lo que falte se añade antes al sistema. No hay excepciones, tampoco explicándolas en la PR.
 
-3. **Una misma idea se llama igual en todos los componentes.**
-   *Se comprueba así:* antes de añadir una prop o una variante se busca en los demás componentes, y si la idea ya existe, se usa el mismo nombre.
+3. **Los nombres compartidos salen de una lista única.**
+   *Se comprueba así:* ningún componente usa un nombre de la columna «No se usa» para esa idea, y toda prop o variante propia que aparezca en dos componentes o más está en la lista. Si hace falta un nombre nuevo, se añade su fila en la misma PR.
 
-4. **Todo cumple el nivel AA de accesibilidad (WCAG).**
-   *Se comprueba así:* el texto tiene un contraste de al menos 4,5:1 con su fondo (3:1 si es grande), todo lo que se puede pulsar o rellenar se maneja solo con el teclado y siempre se ve dónde está el foco. Estas son las comprobaciones mínimas; el nivel AA pide más.
+   | Idea | Se llama | No se usa |
+   | --- | --- | --- |
+   | Estilo del componente | `variant` | `kind`, `color` |
+   | Tamaño | `size`, con los valores `sm`, `md` y `lg` que hagan falta | `small`, `medium`, `large` |
+   | Icono de Tabler | `icon` | `leftIcon`, `startIcon` |
+   | Variante roja, para avisar de un peligro o un problema | `danger` | `error`, `destructive` |
+   | Mensaje de error de un campo | `error` | `errorMessage` |
+   | Relleno de color | `solid` | `filled` |
+
+4. **Todo se lee bien y se maneja con el teclado, según el nivel AA de accesibilidad (WCAG).**
+   *Se comprueba así:* el texto tiene un contraste de al menos 4,5:1 con su fondo (3:1 si es grande), y el borde de los campos y la marca de foco, de al menos 3:1. Con la tecla Tab se llega a todo lo que se puede pulsar o rellenar, y siempre se ve dónde está el foco. Lo desactivado queda fuera, como en la propia norma. El nivel AA pide más cosas; estas cuatro son las que exigimos y revisamos siempre.
 
 5. **Un componente no está terminado hasta que está documentado.**
    *Se comprueba así:* tiene su historia en Storybook, junto al componente, y su fila en [`docs/componentes.md`](../componentes.md).
+
+### Cómo se comprueba cada principio
+
+| Principio | Cómo | Qué se mira |
+| --- | --- | --- |
+| 1. Todo valor visual sale de un token | Revisando el código | Buscar en `src/components/` y `src/screens/` hex, medidas entre corchetes, colores de serie de Tailwind y números en los iconos. No debe salir nada |
+| 2. Las pantallas se montan solo con piezas del sistema | Revisando el código | Buscar en `src/screens/` controles escritos a mano, clases de fondo, borde, radio, sombra o foco, y grupos de clases de texto repetidos |
+| 3. Los nombres compartidos salen de una lista única | Revisando el código | Comparar las props y variantes de cada componente con la lista del principio 3 |
+| 4. Todo se lee bien y se maneja con el teclado | Mirándolo en Storybook | En las historias de cada componente, medir el contraste con las herramientas del navegador y recorrerlas con la tecla Tab. Las pantallas se miran igual, abiertas en la app |
+| 5. Un componente no está terminado hasta que está documentado | Mirándolo en Storybook | El componente aparece en el menú con sus historias y tiene su ✅ en la página de estado, que lee `docs/componentes.md` |
 
 ## Consecuencias
 
@@ -84,8 +105,9 @@ Este ADR no cambia ningún componente. Queda pendiente, en otras PR:
 | 1 | Crear tokens para el tamaño y el grosor de los iconos | Badge, Button, Card e Input |
 | 1 | Cambiar `ring-black/5` por un color de la marca | Card |
 | 1 | Quitar la medida inventada `max-w-[85%]` | Pantalla del asistente |
-| 2 | Crear un estilo de foco compartido y una pieza para los datos de ruta | Pantalla del asistente |
-| 3 | Elegir un solo nombre para el relleno (`solid` o `filled`) y para lo que va en rojo (`danger` o `error`) | Badge, Button, Card e Input |
-| 4 | Medir el contraste y probar el teclado, porque la auditoría no lo miró | Los cuatro componentes |
+| 2 | Llevar al sistema el estilo de foco del historial y la línea que separa el campo de escribir | Pantalla del asistente |
+| 2 | Crear una pieza para los datos de ruta, que repite tres veces el mismo estilo de texto | Pantalla del asistente |
+| 3 | Cambiar `filled` por `solid` | Card |
+| 4 | Medir el contraste y probar el teclado. Los cuatro componentes ya se han probado en Storybook y cumplen | Pantalla del asistente |
 
-Si una decisión de este documento cambia, se escribe un ADR nuevo que lo sustituya y aquí solo se actualiza el estado.
+Si una decisión de este documento cambia, se escribe un ADR nuevo que lo sustituya y aquí solo se actualiza el estado. Sí se puede editar este para aclarar cómo se comprueba un principio o para añadir nombres a la lista del principio 3.
