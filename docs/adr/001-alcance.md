@@ -11,6 +11,8 @@ Aceptado.
 
 Revisado el 23 de diciembre de 2026: se han reescrito los principios 2, 3 y 4 para que se puedan comprobar, y se ha añadido la tabla que dice cómo.
 
+Sustituido en parte el 28 de diciembre de 2026 por el [ADR-002](002-tokens-primitivos.md): dónde viven los tokens y qué se toma de la paleta de Tailwind.
+
 ## Contexto
 
 **aitz-ds** es el design system de **Gailur**, una app personal para gestionar salidas y material de montaña. Está hecho con React, componentes propios, Tailwind para los estilos y Tabler Icons para los iconos.
