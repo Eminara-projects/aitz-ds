@@ -34,3 +34,4 @@ Las decisiones del design system viven en `docs/adr/`. Un ADR es una nota breve 
 | ADR | Qué decide |
 | --- | --- |
 | [ADR-001 · Alcance y principios](docs/adr/001-alcance.md) | Qué entra en aitz-ds y qué se queda en Gailur, qué es un token y los cinco principios |
+| [ADR-002 · Tokens primitivos](docs/adr/002-tokens-primitivos.md) | Los tokens se definen en `tokens/tokens.json` y de la paleta de Tailwind se adoptan solo cinco colores. Sustituye en parte al ADR-001 |

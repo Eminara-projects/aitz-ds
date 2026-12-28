@@ -1,0 +1,79 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import {
+  BorderWidths,
+  Breakpoints,
+  Colors,
+  FontFamilies,
+  FontSizes,
+  FontWeights,
+  LineHeights,
+  Radii,
+  Shadows,
+  Spacing,
+} from './MuestrasPrimitivos'
+
+<Meta title="Fundamentos/Primitivos" />
+
+# Primitivos
+
+Los valores en bruto del sistema: dicen cómo es cada cosa, no para qué se usa. Esta página lee `tokens/tokens.json`, así que para cambiar un valor se cambia allí.
+
+## Color
+
+`forest` es el verde de la marca. Los demás son de Tailwind.
+
+<Colors />
+
+## Espaciado
+
+`spacing`: 100 son 4px.
+
+<Spacing />
+
+## Radios
+
+`radius`: la misma escala que el espaciado. `full` redondea del todo.
+
+<Radii />
+
+## Grosores de borde
+
+`border-width`: los nombres de Tailwind, donde 1 es 1px.
+
+<BorderWidths />
+
+## Familias tipográficas
+
+`font-family`: se usa la primera fuente de la lista que esté instalada.
+
+<FontFamilies />
+
+## Tamaños de texto
+
+`font-size`
+
+<FontSizes />
+
+## Pesos
+
+`font-weight`
+
+<FontWeights />
+
+## Interlineados
+
+`line-height`: la altura de cada línea, con la misma escala que el espaciado.
+
+<LineHeights />
+
+## Piezas de sombra
+
+`shadow`: las piezas sueltas con las que después se montarán las sombras.
+
+<Shadows />
+
+## Breakpoints
+
+`breakpoint`: los anchos de pantalla en los que puede cambiar el diseño. Las barras están a escala entre sí, no a tamaño real.
+
+<Breakpoints />
